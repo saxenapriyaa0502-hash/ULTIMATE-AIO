@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ultimate AIO</title>
-<meta name="claude:search" content="Ultimate AIO project hub. Visitors tap All Projects to see Lordz AI, Anime Royale and Ultimate Royale. Dark red and white design.">
+<title>Lordz Studios</title>
+<meta name="claude:search" content="Lordz Studios project hub. Visitors tap All Projects to see Lordz AI, Anime Royale and Ultimate Royale. Dark red and white design.">
 <link href="https://fonts.googleapis.com/css2?family=Rye&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--red:#ff2b2b;--white:#fff;--green:#35e06a}
@@ -27,3 +27,54 @@ h2{margin:0;font-size:clamp(1.8rem,8vw,2.6rem);font-weight:400}
 .count{font:700 17px system-ui,sans-serif}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid #3a1515;font-size:.85rem}
 .soon{color:var(--green);font-size:.75rem}
+.browse{color:var(--white);border:1px solid var(--white);border-radius:6px;padding:4px 14px;font-size:.9rem;text-decoration:none}
+.link{display:block;color:#ddd;font:15px system-ui,sans-serif;word-break:break-all}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>WELCOME TO THE<br><span class="r">LORDZ STUDIO</span><br>WEBSITE</h1>
+  <button id="all" aria-expanded="false"><span class="r">ALL</span> PROJECTS</button>
+  <div id="list" hidden>
+    <article class="card">
+      <a class="top browse" href="https://lordz-ai-07.vercel.app" target="_blank" rel="noopener">BROWSE</a>
+      <h2 class="r">LORDZ AI</h2>
+      <p>From LORDZ STUDIOS. Made by Swastik Saxena.</p>
+      <a class="link" href="https://lordz-ai-07.vercel.app" target="_blank" rel="noopener">https://lordz-ai-07.vercel.app</a>
+    </article>
+    <article class="card">
+      <span class="top soon">WILL BE RELEASED IN 2 JANUARY 2027</span>
+      <h2><span class="r">ANIME</span> ROYALE</h2>
+      <p>An anime game from LORDZ STUDIOS, being created and developed by Swastik Saxena.</p>
+      <div class="count" data-date="2027-01-02T00:00:00"></div>
+    </article>
+    <article class="card">
+      <span class="top soon">WILL BE RELEASED IN 21 OCTOBER 2027</span>
+      <h2><span class="r">ULTIMATE</span> ROYALE</h2>
+      <p>Upcoming game from LORDZ STUDIOS that will be created by Swastik Saxena.</p>
+      <div class="count" data-date="2027-10-21T00:00:00"></div>
+    </article>
+  </div>
+  <footer>Made by Swastik Saxena</footer>
+</main>
+<script>
+const all = document.getElementById("all"), list = document.getElementById("list");
+all.onclick = () => {
+  list.hidden = !list.hidden;
+  all.setAttribute("aria-expanded", !list.hidden);
+};
+function tick() {
+  document.querySelectorAll(".count").forEach(el => {
+    let s = Math.floor((new Date(el.dataset.date) - Date.now()) / 1000);
+    el.textContent = s <= 0 ? "RELEASE DAY IS HERE!" :
+      Math.floor(s / 86400) + "d " + Math.floor(s / 3600) % 24 + "h " +
+      Math.floor(s / 60) % 60 + "m " + s % 60 + "s";
+  });
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
